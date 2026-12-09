@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>JSON to Go Struct Converter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">{ }</div>
+      <div>
+        <h1>JSON to Go</h1>
+        <span class="brand-subtitle">Struct Converter</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span class="offline-badge">
+        <span class="status-dot"></span>
+        Offline
+      </span>
+
+      <button id="themeToggle" class="icon-button"
+              title="Toggle theme" aria-label="Toggle theme">
+        ☀
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div>
+        <h2>JSON to Go Struct Converter</h2>
+        <p>
+          Convert JSON into clean Go structs instantly.
+          Everything runs locally in your browser.
+        </p>
+      </div>
+
+      <div class="hero-badges">
+        <span>100% Private</span>
+        <span>No API Required</span>
+        <span>No Installation</span>
+      </div>
+    </section>
+
+    <section class="settings-panel">
+      <div class="setting-group">
+        <label for="rootName">Root struct name</label>
+        <input
+          type="text"
+          id="rootName"
+          value="Root"
+          placeholder="Root"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="setting-group">
+        <label for="packageName">Go package</label>
+        <input
+          type="text"
+          id="packageName"
+          value="main"
+          placeholder="main"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="setting-group checkbox-setting">
+        <label>
+          <input type="checkbox" id="autoConvert" checked>
+          Auto convert
+        </label>
+      </div>
+
+      <button id="convertBtn" class="primary-button">
+        ↻ Generate Go Struct
+      </button>
+    </section>
+
+    <section class="workspace">
+
+      <!-- JSON INPUT -->
+      <div class="editor-panel">
+
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="language-dot json-dot"></span>
+            <h3>JSON Input</h3>
+            <span class="language-label">JSON</span>
+          </div>
+
+          <div class="panel-actions">
+            <button id="sampleBtn" class="small-button">
+              Sample
+            </button>
+            <button id="clearBtn" class="small-button danger-button">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-wrapper">
+          <div class="line-numbers" id="jsonLines">1</div>
+          <textarea
+            id="jsonInput"
+            class="editor"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-label="JSON input"
+            placeholder='Paste your JSON here...'
+          ></textarea>
+        </div>
+
+        <div class="panel-footer">
+          <span id="jsonStatus">Ready</span>
+          <span id="jsonStats">0 characters</span>
+        </div>
+
+      </div>
+
+      <!-- GO OUTPUT -->
+      <div class="editor-panel">
+
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="language-dot go-dot"></span>
+            <h3>Go Output</h3>
+            <span class="language-label">GO</span>
+          </div>
+
+          <div class="panel-actions">
+            <button id="copyBtn" class="small-button">
+              Copy
+            </button>
+            <button id="downloadBtn" class="small-button">
+              Download
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-wrapper output-wrapper">
+          <div class="line-numbers" id="goLines">1</div>
+          <textarea
+            id="goOutput"
+            class="editor output-editor"
+            spellcheck="false"
+            readonly
+            aria-label="Generated Go code"
+            placeholder="Generated Go code will appear here..."
+          ></textarea>
+        </div>
+
+        <div class="panel-footer">
+          <span id="goStatus">Waiting for JSON</span>
+          <span id="goStats">0 lines</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div id="errorBox" class="error-box" role="alert" hidden>
+      <span class="error-icon">!</span>
+      <span id="errorMessage"></span>
+    </div>
+
+    <section class="features">
+      <div class="feature">
+        <span>⚡</span>
+        <div>
+          <strong>Instant conversion</strong>
+          <p>Generate structs directly in your browser.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <span>🔒</span>
+        <div>
+          <strong>Privacy first</strong>
+          <p>Your JSON never leaves your device.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <span>📦</span>
+        <div>
+          <strong>Export ready</strong>
+          <p>Copy or download your Go source code.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      JSON to Go Struct Converter
+      <span>•</span>
+      Offline Developer Tool
+    </footer>
+
+  </main>
+
+  <script src="js/converter.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
